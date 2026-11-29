@@ -1,0 +1,55 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AkilliFabrika.App.ReportWindow"
+        Title="Detaylı Simülasyon ve Darboğaz Raporu"
+        Width="780" Height="520"
+        WindowStartupLocation="CenterOwner"
+        Background="#F8FAFC">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="20">
+        <!-- Başlık -->
+        <Border Grid.Row="0" Background="#1E293B" CornerRadius="8" Padding="16,12" Margin="0,0,0,14">
+            <StackPanel Spacing="4">
+                <TextBlock Text="SİMÜLASYON VE DARBOĞAZ ANALİZ RAPORU"
+                           Foreground="White" FontSize="16" FontWeight="Bold"/>
+                <TextBlock x:Name="SummaryHeaderText"
+                           Foreground="#CBD5E1" FontSize="13"/>
+            </StackPanel>
+        </Border>
+
+        <!-- İçerik -->
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="14">
+                <!-- Darboğaz Uyarısı -->
+                <Border Background="#FEF2F2" BorderBrush="#FCA5A5" BorderThickness="1" CornerRadius="8" Padding="14">
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Name="BottleneckTitleText" Foreground="#991B1B" FontWeight="Bold" FontSize="14"/>
+                        <TextBlock x:Name="BottleneckReasonText" Foreground="#7F1D1D" FontSize="13" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- İstasyon Detayları -->
+                <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="İstasyon Bazlı Performans Dökümü" FontWeight="Bold" FontSize="14" Foreground="#0F172A"/>
+                        <TextBox x:Name="ReportTextBox"
+                                 IsReadOnly="True"
+                                 AcceptsReturn="True"
+                                 FontFamily="Menlo, Consolas, monospace"
+                                 FontSize="12.5"
+                                 MinHeight="230"
+                                 Background="#F8FAFC"
+                                 BorderBrush="#E2E8F0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Alt Butonlar -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,14,0,0">
+            <Button Content="Raporu Kopyala" Click="CopyReport_Click" Classes="action"
+                    Background="#2563EB" Foreground="White"/>
+            <Button Content="Kapat" Click="Close_Click" Classes="action"
+                    Background="#E2E8F0" Foreground="#0F172A"/>
+        </StackPanel>
+    </Grid>
+</Window>
